@@ -15,6 +15,10 @@
 
 #include <irsdefs.h>
 
+#ifdef IRS_FULL_STDCPPLIB_SUPPORT
+#include <cstdlib>
+#endif //IRS_FULL_STDCPPLIB_SUPPORT
+
 #ifdef __ICCAVR__
 #include <pgmspace.h>
 #endif //__ICCAVR__
@@ -593,11 +597,15 @@ private:
       ostringstream out_stream;
       m_error_out.out_info(out_stream);
       out_stream << '\0';
+      #ifdef IRS_NO_EXCEPTIONS
+      std::abort();
+      #else //IRS_NO_EXCEPTIONS
       #ifdef __BORLANDC__
       throw Exception(out_stream.str().c_str());
       #else //__BORLANDC__
       throw runtime_error(out_stream.str().c_str());
       #endif //__BORLANDC__
+      #endif //IRS_NO_EXCEPTIONS
     }
     m_is_first_throw = true;
   }

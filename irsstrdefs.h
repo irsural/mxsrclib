@@ -14,6 +14,9 @@
 #include <string.h>
 
 #include <irscpp.h>
+#ifdef IRS_FULL_STDCPPLIB_SUPPORT
+#include <cstdlib>
+#endif //IRS_FULL_STDCPPLIB_SUPPORT
 #include <irsstring.h>
 #include <irslimits.h>
 #include <irsexcept.h>
@@ -43,7 +46,7 @@
 
 #define IRSSTRDEFS_DEBUG
 #ifdef IRSSTRDEFS_DEBUG
-  #ifdef IRS_FULL_STDCPPLIB_SUPPORT
+  #if defined(IRS_FULL_STDCPPLIB_SUPPORT) && !defined(IRS_NO_EXCEPTIONS)
     #define IRSSTRDEFS_ASSERT(expr)\
       {\
         if (!(expr)) {\
@@ -451,7 +454,11 @@ public:
       stream << "convert_str_t codecvt result: " <<
         cstr_from_codecvt_result<char>(convert_result);
       stream.flush();
+      #ifdef IRS_NO_EXCEPTIONS
+      std::abort();
+      #else //IRS_NO_EXCEPTIONS
       throw runtime_error(stream.str().c_str());
+      #endif //IRS_NO_EXCEPTIONS
       //IRS_LIB_DBG_MSG("convert_str_t codecvt result: " <<
         //cstr_from_codecvt_result<char>(convert_result));
     }
@@ -485,11 +492,15 @@ public:
 template <class F>
 inline void convert_str_test_check(ostream& a_strm, F a_func)
 {
+  #ifdef IRS_NO_EXCEPTIONS
+  a_func(a_strm);
+  #else //IRS_NO_EXCEPTIONS
   try {
     a_func(a_strm);
   } catch (runtime_error& e) {
     a_strm << "\nОшибка преобразования: " << e.what() << endl;
   }
+  #endif //IRS_NO_EXCEPTIONS
 }
 inline const char* convert_str_test_str_rus(char)
 {

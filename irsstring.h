@@ -142,7 +142,7 @@ inline const wchar_t* irsstr_error_message(wchar_t)
 #endif //IRS_FULL_STDCPPLIB_SUPPORT
 inline void irsstr_error_helper(char const IRS_CSTR_NONVOLATILE* ap_message)
 {
-  #ifdef IRS_FULL_STDCPPLIB_SUPPORT
+  #if defined(IRS_FULL_STDCPPLIB_SUPPORT) && !defined(IRS_NO_EXCEPTIONS)
   #ifdef __BORLANDC__
   throw Exception(ap_message);
   #else //__BORLANDC__
