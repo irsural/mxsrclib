@@ -152,7 +152,7 @@ typedef struct
                    volatile __no_init ATTRIBUTE unsigned long NAME @ ADDRESS
 
 #define IRS_IO_REG32(NAME, ATTRIBUTE)\
-                    ATTRIBUTE unsigned long NAME
+                    volatile ATTRIBUTE unsigned long NAME
 
 /***********************************************
  * Define NAME as an I/O reg
@@ -160,45 +160,45 @@ typedef struct
  * Access of bit(s):           NAME_bit.noX  (X=1-31)
  ***********************************************/
 #define __IO_REG8_BIT(NAME, ADDRESS, ATTRIBUTE, BIT_STRUCT)\
-                       volatile __no_init ATTRIBUTE union \
+                       __no_init ATTRIBUTE union \
                         {                                 \
-                          unsigned char NAME;             \
-                          BIT_STRUCT NAME ## _bit;      \
+                          volatile unsigned char NAME;             \
+                          volatile BIT_STRUCT NAME ## _bit;      \
                         } @ ADDRESS
 
 #define __IO_REG16_BIT(NAME, ADDRESS, ATTRIBUTE,BIT_STRUCT)\
-                        volatile __no_init ATTRIBUTE union \
+                        __no_init ATTRIBUTE union \
                          {                                 \
-                           unsigned short NAME;            \
-                           BIT_STRUCT NAME ## _bit;      \
+                           volatile unsigned short NAME;            \
+                           volatile BIT_STRUCT NAME ## _bit;      \
                          } @ ADDRESS
 
 #define __IO_REG32_BIT(NAME, ADDRESS, ATTRIBUTE, BIT_STRUCT)\
-                        volatile __no_init ATTRIBUTE union \
+                        __no_init ATTRIBUTE union \
                          {                                 \
-                           unsigned long NAME;             \
-                           BIT_STRUCT NAME ## _bit;      \
+                           volatile unsigned long NAME;             \
+                           volatile BIT_STRUCT NAME ## _bit;      \
                          } @ ADDRESS
 
 #define IRS_IO_REG8_BIT(NAME, ATTRIBUTE, BIT_STRUCT)\
                        ATTRIBUTE union \
                         {                                 \
-                          unsigned char NAME;             \
-                          BIT_STRUCT NAME ## _bit;      \
+                          volatile unsigned char NAME;             \
+                          volatile BIT_STRUCT NAME ## _bit;      \
                         }
 
 #define IRS_IO_REG16_BIT(NAME, ATTRIBUTE,BIT_STRUCT)\
                         ATTRIBUTE union \
                          {                                 \
-                           unsigned short NAME;            \
-                           BIT_STRUCT NAME ## _bit;      \
+                           volatile unsigned short NAME;            \
+                           volatile BIT_STRUCT NAME ## _bit;      \
                          }
 
 #define IRS_IO_REG32_BIT(NAME, ATTRIBUTE, BIT_STRUCT)\
                         ATTRIBUTE union \
                          {                                 \
-                           unsigned long NAME;             \
-                           BIT_STRUCT NAME ## _bit;      \
+                           volatile unsigned long NAME;             \
+                           volatile BIT_STRUCT NAME ## _bit;      \
                          }
 
 

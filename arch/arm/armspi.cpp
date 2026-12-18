@@ -1949,10 +1949,10 @@ void irs::arm::arm_spi_t::tick()
       (m_write_buf_index < m_packet_size)) {
       if (mp_spi_regs->SPI_SR_bit.TXE == 1) {
         if (mp_write_buf != IRS_NULL) {
-          *reinterpret_cast<irs_u8*>(&mp_spi_regs->SPI_DR) =
+          *reinterpret_cast<volatile irs_u8*>(&mp_spi_regs->SPI_DR) =
             mp_write_buf[m_write_buf_index*m_data_item_byte_count];
         } else {
-          *reinterpret_cast<irs_u8*>(&mp_spi_regs->SPI_DR) = 0;
+          *reinterpret_cast<volatile irs_u8*>(&mp_spi_regs->SPI_DR) = 0;
         }
         m_write_buf_index++;
       }
@@ -1962,9 +1962,9 @@ void irs::arm::arm_spi_t::tick()
       if (mp_spi_regs->SPI_SR_bit.RXNE == 1) {
         if (mp_read_buf) {
           mp_read_buf[m_read_buf_index*m_data_item_byte_count] =
-            *reinterpret_cast<irs_u8*>(&mp_spi_regs->SPI_DR);
+            *reinterpret_cast<volatile irs_u8*>(&mp_spi_regs->SPI_DR);
         } else {
-          volatile irs_u32 data = *reinterpret_cast<irs_u8*>(&mp_spi_regs->SPI_DR);
+          volatile irs_u32 data = *reinterpret_cast<volatile irs_u8*>(&mp_spi_regs->SPI_DR);
         }
         m_read_buf_index++;
         if (m_read_buf_index >= m_packet_size) {

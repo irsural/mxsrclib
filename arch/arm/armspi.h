@@ -510,10 +510,10 @@ template <class T>
 void arm_spi_t::writeToDR(const irs_u8* ap_buf, size_t a_pos)
 {
   if (ap_buf) {
-    *reinterpret_cast<T*>(&mp_spi_regs->SPI_DR) =
+    *reinterpret_cast<volatile T*>(&mp_spi_regs->SPI_DR) =
       *reinterpret_cast<const T*>(&ap_buf[a_pos]);
   } else {
-    *reinterpret_cast<T*>(&mp_spi_regs->SPI_DR) = static_cast<T>(0);
+    *reinterpret_cast<volatile T*>(&mp_spi_regs->SPI_DR) = static_cast<T>(0);
   }
 }
 
@@ -522,9 +522,9 @@ void arm_spi_t::readFromDR(irs_u8* ap_buf, size_t a_pos)
 {
   if (ap_buf) {
     *reinterpret_cast<T*>(&ap_buf[a_pos]) =
-      *reinterpret_cast<T*>(&mp_spi_regs->SPI_DR);
+      *reinterpret_cast<volatile T*>(&mp_spi_regs->SPI_DR);
   } else {
-    volatile T data = *reinterpret_cast<T*>(&mp_spi_regs->SPI_DR);
+    volatile T data = *reinterpret_cast<volatile T*>(&mp_spi_regs->SPI_DR);
   }
 }
 

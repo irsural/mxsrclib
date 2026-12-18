@@ -272,7 +272,7 @@ protected:
     gpio_channel_t complementary_channel;
     bool complementary_channel_active_low;
     irs_u32 timer_channel;
-    irs_u32* tim_ccr;
+    volatile irs_u32* tim_ccr;
     channel_t():
       //duty(0),
       main_channel(PNONE),
@@ -291,9 +291,9 @@ private:
   irs_u32 get_timer_channel_and_select_alternate_function(
     gpio_channel_t a_gpio_channel);
   void select_alternate_function_for_break_channel();
-  void set_duty_register(irs_u32* ap_tim_ccr, irs_uarc a_duty);
-  void set_duty_register(irs_u32* ap_tim_ccr, float a_duty);
-  irs_u32* get_tim_ccr_register(irs_u32 a_timer_channel);
+  void set_duty_register(volatile irs_u32* ap_tim_ccr, irs_uarc a_duty);
+  void set_duty_register(volatile irs_u32* ap_tim_ccr, float a_duty);
+  volatile irs_u32* get_tim_ccr_register(irs_u32 a_timer_channel);
   channel_t* find_channel(irs_u32 a_timer_channel);
 
   void channel_enable_helper(gpio_channel_t a_gpio_channel,
@@ -315,7 +315,7 @@ private:
   tim_regs_t* mp_timer;
   cpu_traits_t::frequency_type m_frequency;
   //float m_duty;
-  irs_u32* mp_tim_ccr;
+  volatile irs_u32* mp_tim_ccr;
   irs_u32 m_timer_channel;
   gpio_channel_t m_complementary_gpio_channel;
   gpio_channel_t m_break_gpio_channel;

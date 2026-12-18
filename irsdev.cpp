@@ -1007,21 +1007,21 @@ void irs::arm::st_pwm_gen_t::select_alternate_function_for_break_channel()
   }
 }
 
-irs_u32* irs::arm::st_pwm_gen_t::get_tim_ccr_register(irs_u32 a_timer_channel)
+volatile irs_u32* irs::arm::st_pwm_gen_t::get_tim_ccr_register(irs_u32 a_timer_channel)
 {
-  irs_u32* tim_ccr;
+  volatile irs_u32* tim_ccr;
   switch (a_timer_channel) {
     case 1: {
-      tim_ccr = reinterpret_cast<irs_u32*>(&mp_timer->TIM_CCR1);
+      tim_ccr = reinterpret_cast<volatile irs_u32*>(&mp_timer->TIM_CCR1);
     } break;
     case 2: {
-      tim_ccr = reinterpret_cast<irs_u32*>(&mp_timer->TIM_CCR2);
+      tim_ccr = reinterpret_cast<volatile irs_u32*>(&mp_timer->TIM_CCR2);
     } break;
     case 3: {
-      tim_ccr = reinterpret_cast<irs_u32*>(&mp_timer->TIM_CCR3);
+      tim_ccr = reinterpret_cast<volatile irs_u32*>(&mp_timer->TIM_CCR3);
     } break;
     case 4: {
-      tim_ccr = reinterpret_cast<irs_u32*>(&mp_timer->TIM_CCR4);
+      tim_ccr = reinterpret_cast<volatile irs_u32*>(&mp_timer->TIM_CCR4);
     } break;
     default: {
       IRS_LIB_ASSERT_MSG("Недопустимый канал");
@@ -1183,13 +1183,13 @@ void irs::arm::st_pwm_gen_t::set_duty(gpio_channel_t a_gpio_channel,
   }
 }
 
-void irs::arm::st_pwm_gen_t::set_duty_register(irs_u32* ap_tim_ccr,
+void irs::arm::st_pwm_gen_t::set_duty_register(volatile irs_u32* ap_tim_ccr,
   irs_uarc a_duty)
 {
   *ap_tim_ccr = static_cast<irs_u32>(a_duty);
 }
 
-void irs::arm::st_pwm_gen_t::set_duty_register(irs_u32* ap_tim_ccr,
+void irs::arm::st_pwm_gen_t::set_duty_register(volatile irs_u32* ap_tim_ccr,
   float a_duty)
 {
   *ap_tim_ccr = static_cast<irs_u32>(a_duty*get_max_duty());
